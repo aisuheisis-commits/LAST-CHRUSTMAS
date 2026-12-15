@@ -35,6 +35,9 @@ button{font:700 10.5px sans-serif;border:none;border-radius:10px;padding:8px 11p
 </style>
 </head>
 <body>
+
+<audio id="bg-music" src="snowman.mp3" loop preload="auto"></audio>
+
 <div class="wrap">
   <img src="img_0136-1.jpg" class="stk s-l"><img src="images.jpeg" class="stk s-r">
 
@@ -72,12 +75,67 @@ button{font:700 10.5px sans-serif;border:none;border-radius:10px;padding:8px 11p
       <div class="sg">С бесконечной нежностью и теплом, твой 🤍</div>
     </div>
     <div class="bt">
-      <button class="b1" id="mb" onclick="mu()">🎵 Last Christmas</button>
+      <button class="b1" id="mb" onclick="mu()">⏸ Пауза</button>
       <button class="b2" onclick="mw()">🐱 Мяу</button>
     </div>
   </div>
 </div>
 
-<script>const g=i=>document.getElementById(i);let m=0,ac=null,t=null,ni=0,gt=0;function mw(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(520,ac.currentTime);o.frequency.exponentialRampToValueAtTime(780,ac.currentTime+.15);gn.gain.setValueAtTime(.1,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.connect(gn);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}function tp(){gt++;if(gt==1){g('gs').style.animationDuration=".7s";g('gx').innerText="«Ой, чуть не поймала! Бешбармак вкусный, но письмо не отдам! 😜💚»";g('gb').innerText="Догоняю! (2/3) ⚡"}else if(gt==2){g('gs').style.animationDuration=".4s";g('gx').innerText="«Ладно, там слишком много любви для Ару! Забирай! 🏳️💚»";g('gb').innerText="Забрать письмо! (3/3) ✉️"}else{g('gr').style.display='none';g('ev').style.display='block'}}setInterval(()=>{const df=new Date("2027-01-01T00:00:00")-new Date();g('tm').innerText=df<=0?"🎉 2027 НАСТУПИЛ!":`⏳ До 1.01.2027: ${Math.floor(df/864e5)}д ${Math.floor(df/36e5)%24}ч ${Math.floor(df/6e4)%60}м`},1e3);const nt="659,.4;659,.2;587,.4;440,.2;659,.2;659,.2;698,.2;587,.5;523,.2;587,.2;659,.2;587,.4;523,.4;0,.2;784,.4;784,.2;659,.4;523,.2;659,.2;659,.2;698,.2;587,.5;523,.2;587,.2;659,.2;587,.2;523,.4;493,.4;440,.6".split(";").map(s=>s.split(",").map(Number));function pl(){if(!m)return;if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const[f,d]=nt[ni%nt.length];ni++;if(f>0){const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(.08,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(gn);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}t=setTimeout(pl,d*1e3)}function mu(){m^=1;g('mb').innerText=m?'⏸ Пауза':'🎵 Last Christmas';if(m)pl();else clearTimeout(t)}function go(){g('ev').style.display='none';g('lt').style.display='block';mu()}</script>
+<script>
+const g=i=>document.getElementById(i);
+const audio=g('bg-music');
+audio.volume=0.6;
+let ac=null,gt=0;
+
+function mw(){
+  if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),gn=ac.createGain();
+  o.type='triangle';
+  o.frequency.setValueAtTime(520,ac.currentTime);
+  o.frequency.exponentialRampToValueAtTime(780,ac.currentTime+.15);
+  gn.gain.setValueAtTime(.1,ac.currentTime);
+  gn.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);
+  o.connect(gn);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+.4);
+}
+
+function tp(){
+  gt++;
+  if(gt==1){
+    g('gs').style.animationDuration=".7s";
+    g('gx').innerText="«Ой, чуть не поймала! Бешбармак вкусный, но письмо не отдам! 😜💚»";
+    g('gb').innerText="Догоняю! (2/3) ⚡";
+  }else if(gt==2){
+    g('gs').style.animationDuration=".4s";
+    g('gx').innerText="«Ладно, там слишком много любви для Ару! Забирай! 🏳️💚»";
+    g('gb').innerText="Забрать письмо! (3/3) ✉️";
+  }else{
+    g('gr').style.display='none';
+    g('ev').style.display='block';
+  }
+}
+
+setInterval(()=>{
+  const df=new Date("2027-01-01T00:00:00")-new Date();
+  g('tm').innerText=df<=0?"🎉 2027 НАСТУПИЛ!":`⏳ До 1.01.2027: ${Math.floor(df/864e5)}д ${Math.floor(df/36e5)%24}ч ${Math.floor(df/6e4)%60}м`;
+},1e3);
+
+function mu(){
+  if(audio.paused){
+    audio.play();
+    g('mb').innerText='⏸ Пауза';
+  }else{
+    audio.pause();
+    g('mb').innerText='🎵 Sia — Snowman';
+  }
+}
+
+function go(){
+  g('ev').style.display='none';
+  g('lt').style.display='block';
+  audio.play().catch(()=>{
+    g('mb').innerText='🎵 Sia — Snowman';
+  });
+}
+</script>
 </body>
 </html>
